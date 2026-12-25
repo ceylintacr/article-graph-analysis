@@ -1,0 +1,110 @@
+[
+  {
+    "id": "https://openalex.org/W1000000000",
+    "title": "Foundations of Graph Theory",
+    "year": 2005,
+    "authors": ["Ada Lovelace", "Alan Turing"],
+    "venue": "Journal of Computing",
+    "keywords": ["graph", "theory"],
+    "referenced_works": []
+  },
+  {
+    "id": "https://openalex.org/W1000000001",
+    "title": "Centrality Measures in Networks",
+    "year": 2008,
+    "authors": ["Linton Freeman"],
+    "venue": "Sociometry",
+    "keywords": ["centrality"],
+    "referenced_works": ["https://openalex.org/W1000000000"]
+  },
+  {
+    "id": "https://openalex.org/W1000000002",
+    "title": "An Index to Quantify Research Output",
+    "year": 2010,
+    "authors": ["Jorge Hirsch"],
+    "venue": "PNAS",
+    "keywords": ["h-index"],
+    "referenced_works": ["https://openalex.org/W1000000000", "https://openalex.org/W1000000001"]
+  },
+  {
+    "id": "https://openalex.org/W1000000003",
+    "title": "Core Decomposition of Networks",
+    "year": 2011,
+    "authors": ["Vladimir Batagelj"],
+    "venue": "ADAC",
+    "keywords": ["k-core"],
+    "referenced_works": ["https://openalex.org/W1000000000", "https://openalex.org/W1000000001"]
+  },
+  {
+    "id": "https://openalex.org/W1000000004",
+    "title": "Networks: An Introduction",
+    "year": 2012,
+    "authors": ["Mark Newman"],
+    "venue": "Oxford",
+    "keywords": ["networks"],
+    "referenced_works": ["https://openalex.org/W1000000000", "https://openalex.org/W1000000002", "https://openalex.org/W1000000003"]
+  },
+  {
+    "id": "https://openalex.org/W1000000005",
+    "title": "Graph Drawing Algorithms",
+    "year": 2013,
+    "authors": ["Roberto Tamassia"],
+    "venue": "Prentice Hall",
+    "keywords": ["drawing"],
+    "referenced_works": ["https://openalex.org/W1000000000", "https://openalex.org/W1000000001", "https://openalex.org/W1000000004"]
+  },
+  {
+    "id": "https://openalex.org/W1000000006",
+    "title": "Citation Analysis in Practice",
+    "year": 2015,
+    "authors": ["Eugene Garfield"],
+    "venue": "Scientometrics",
+    "keywords": ["citation"],
+    "referenced_works": ["https://openalex.org/W1000000002", "https://openalex.org/W1000000004", "https://openalex.org/W1000000005"]
+  },
+  {
+    "id": "https://openalex.org/W1000000007",
+    "title": "Community Structure in Graphs",
+    "year": 2016,
+    "authors": ["Santo Fortunato"],
+    "venue": "Physics Reports",
+    "keywords": ["community"],
+    "referenced_works": ["https://openalex.org/W1000000003", "https://openalex.org/W1000000004"]
+  },
+  {
+    "id": "https://openalex.org/W1000000008",
+    "title": "Shortest Paths and Betweenness",
+    "year": 2017,
+    "authors": ["Ulrik Brandes"],
+    "venue": "JMS",
+    "keywords": ["shortest path"],
+    "referenced_works": ["https://openalex.org/W1000000001", "https://openalex.org/W1000000004", "https://openalex.org/W1000000006"]
+  },
+  {
+    "id": "https://openalex.org/W1000000009",
+    "title": "Scalable Graph Visualization",
+    "year": 2019,
+    "authors": ["Yifan Hu"],
+    "venue": "TVCG",
+    "keywords": ["visualization"],
+    "referenced_works": ["https://openalex.org/W1000000004", "https://openalex.org/W1000000005", "https://openalex.org/W1000000006", "https://openalex.org/W1000000008"]
+  },
+  {
+    "id": "https://openalex.org/W1000000010",
+    "title": "A Survey of Network Metrics",
+    "year": 2021,
+    "authors": ["Albert-László Barabási"],
+    "venue": "Nature Physics",
+    "keywords": ["survey"],
+    "referenced_works": ["https://openalex.org/W1000000002", "https://openalex.org/W1000000004", "https://openalex.org/W1000000006", "https://openalex.org/W1000000008", "https://openalex.org/W1000000009"]
+  },
+  {
+    "id": "https://openalex.org/W1000000011",
+    "title": "Interactive Exploration of Citation Networks",
+    "year": 2023,
+    "authors": ["Ben Shneiderman"],
+    "venue": "CHI",
+    "keywords": ["interactive"],
+    "referenced_works": ["https://openalex.org/W1000000004", "https://openalex.org/W1000000006", "https://openalex.org/W1000000010"]
+  }
+]

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>MakaleGrafAnalizi</RootNamespace>
+    <AssemblyName>MakaleGrafAnalizi</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <!-- NOT: Bilerek hicbir NuGet paketi/harici kutuphane eklenmemistir.
+       JSON ayristirma, graf, h-index, betweenness ve k-core tamamen
+       sifirdan (.NET BCL ile) yazilmistir. Gorsellestirme WPF'in kendi
+       Canvas altyapisi ile yapilmistir. -->
+
+</Project>
