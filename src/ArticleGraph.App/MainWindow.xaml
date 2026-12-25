@@ -1,0 +1,143 @@
+<Window x:Class="ArticleGraph.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ArticleGraph.App"
+        Title="{DynamicResource title}" Width="1340" Height="820" MinWidth="1060" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource Page}"
+        Foreground="{StaticResource Ink}" FontFamily="Segoe UI" FontSize="13" UseLayoutRounding="True">
+
+    <Grid x:Name="Root" Margin="18,14,18,16" Background="{StaticResource Page}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="282" />
+            <ColumnDefinition />
+            <ColumnDefinition Width="286" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <DockPanel Grid.ColumnSpan="3" Margin="0,0,0,12">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Content="{DynamicResource open}" Click="OnOpen" />
+                <Button Content="{DynamicResource sample}" Click="OnSample" Margin="6,0,0,0" />
+                <Button Content="{DynamicResource language}" Click="OnLanguage" Margin="6,0,0,0" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="{DynamicResource title}" FontSize="20" FontWeight="SemiBold" />
+                <TextBlock x:Name="Status" Style="{StaticResource Caption}" FontSize="13"
+                           AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- Articles -->
+        <Border Grid.Row="1" Style="{StaticResource Panel}" Padding="10">
+            <DockPanel>
+                <Border DockPanel.Dock="Top" BorderBrush="{StaticResource Hairline}" BorderThickness="1" CornerRadius="7">
+                    <Grid>
+                        <TextBlock x:Name="SearchHint" Text="{DynamicResource search}" Style="{StaticResource Caption}"
+                                   Margin="10,0" VerticalAlignment="Center" IsHitTestVisible="False" />
+                        <TextBox x:Name="Search" BorderThickness="0" Background="Transparent" Padding="7,6"
+                                 Foreground="{StaticResource Ink}" TextChanged="OnSearch"
+                                 AutomationProperties.Name="{DynamicResource search}" />
+                    </Grid>
+                </Border>
+                <TextBlock x:Name="ListTitle" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="9,12,0,6" />
+                <TextBlock x:Name="NoMatch" DockPanel.Dock="Top" Text="{DynamicResource noMatch}"
+                           Style="{StaticResource Caption}" Margin="9,0" Visibility="Collapsed" />
+                <ListBox x:Name="Articles" ItemTemplate="{StaticResource ArticleRow}" SelectionChanged="OnListChoice" />
+            </DockPanel>
+        </Border>
+
+        <!-- Map -->
+        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Panel}" Margin="14,0">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="12,12,12,0">
+                    <Border Style="{StaticResource ChoiceRow}">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="WholeChoice" GroupName="scope" Content="{DynamicResource whole}"
+                                         IsChecked="True" Click="OnScope" />
+                            <RadioButton x:Name="ExploreChoice" GroupName="scope" Content="{DynamicResource explore}"
+                                         Click="OnScope" />
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource ChoiceRow}" HorizontalAlignment="Right">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="CitationsChoice" GroupName="metric" IsChecked="True"
+                                         Content="{DynamicResource citations}" Click="OnMetric" />
+                            <RadioButton x:Name="BetweennessChoice" GroupName="metric"
+                                         Content="{DynamicResource betweenness}" Click="OnMetric" />
+                            <RadioButton x:Name="CoreChoice" GroupName="metric"
+                                         Content="{DynamicResource core}" Click="OnMetric" />
+                        </StackPanel>
+                    </Border>
+                </DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="14,9,12,0">
+                    <StackPanel x:Name="KControls" Orientation="Horizontal" VerticalAlignment="Center"
+                                DockPanel.Dock="Right" Visibility="Collapsed">
+                        <Button x:Name="LessK" Content="−" Width="30" Padding="0,4" Click="OnLessK"
+                                AutomationProperties.Name="{DynamicResource less}" />
+                        <TextBlock x:Name="KText" Width="52" TextAlignment="Center" VerticalAlignment="Center"
+                                   FontWeight="SemiBold" />
+                        <Button x:Name="MoreK" Content="+" Width="30" Padding="0,4" Click="OnMoreK"
+                                AutomationProperties.Name="{DynamicResource more}" />
+                    </StackPanel>
+                    <TextBlock x:Name="Hint" Style="{StaticResource Caption}" VerticalAlignment="Center" />
+                </DockPanel>
+                <WrapPanel DockPanel.Dock="Bottom" Margin="14,6,14,11">
+                    <Ellipse Width="10" Height="10" Fill="{StaticResource Selected}" VerticalAlignment="Center" />
+                    <TextBlock Text="{DynamicResource legendSelected}" Style="{StaticResource Caption}" Margin="6,0,16,0" />
+                    <Ellipse x:Name="HighlightKey" Width="10" Height="10" Fill="{StaticResource Highlight}"
+                             VerticalAlignment="Center" />
+                    <TextBlock x:Name="HighlightName" Style="{StaticResource Caption}" Margin="6,0,16,0" />
+                    <TextBlock Text="{DynamicResource legendDirection}" Style="{StaticResource Caption}" />
+                </WrapPanel>
+                <Grid ClipToBounds="True">
+                    <local:MapView x:Name="Map" Focusable="True" ArticleClicked="OnMapClick"
+                                   AutomationProperties.Name="{DynamicResource mapName}"
+                                   FocusVisualStyle="{StaticResource FocusRing}" />
+                    <Button Content="{DynamicResource fit}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                            Margin="0,8,12,0" Padding="10,3" Click="OnFit" />
+                </Grid>
+            </DockPanel>
+        </Border>
+
+        <!-- Selected article -->
+        <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Panel}" Padding="16,14">
+            <Grid>
+                <TextBlock x:Name="NothingSelected" Text="{DynamicResource pick}" Style="{StaticResource Caption}" />
+                <DockPanel x:Name="Details" Visibility="Collapsed">
+                    <TextBlock x:Name="ArticleTitle" DockPanel.Dock="Top" FontSize="15" FontWeight="SemiBold"
+                               TextWrapping="Wrap" />
+                    <TextBlock x:Name="ArticleAuthors" DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="0,6,0,0" />
+                    <TextBlock x:Name="ArticleVenue" DockPanel.Dock="Top" Style="{StaticResource Caption}" />
+                    <UniformGrid DockPanel.Dock="Top" Columns="4" Margin="0,14,0,14">
+                        <StackPanel>
+                            <TextBlock x:Name="CitedFigure" Style="{StaticResource Figure}" />
+                            <TextBlock Text="{DynamicResource cited}" Style="{StaticResource Caption}" FontSize="11" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock x:Name="ReferencesFigure" Style="{StaticResource Figure}" />
+                            <TextBlock Text="{DynamicResource references}" Style="{StaticResource Caption}" FontSize="11" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock x:Name="HFigure" Style="{StaticResource Figure}" />
+                            <TextBlock Text="{DynamicResource hIndex}" Style="{StaticResource Caption}" FontSize="11" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock x:Name="MedianFigure" Style="{StaticResource Figure}" />
+                            <TextBlock Text="{DynamicResource hMedian}" Style="{StaticResource Caption}" FontSize="11" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <Button x:Name="StartHere" DockPanel.Dock="Bottom" Content="{DynamicResource startHere}"
+                            Click="OnStartHere" Margin="0,10,0,0" />
+                    <TextBlock DockPanel.Dock="Top" Text="{DynamicResource coreTitle}" FontWeight="SemiBold" />
+                    <TextBlock x:Name="CoreHelp" DockPanel.Dock="Top" Style="{StaticResource Caption}" Margin="0,2,0,6" />
+                    <ListBox x:Name="Core" Margin="-9,0" ItemTemplate="{StaticResource ArticleRow}"
+                             SelectionChanged="OnListChoice" />
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

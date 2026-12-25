@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ArticleGraph.App/ArticleGraph.App.csproj" />
+    <Project Path="src/ArticleGraph.Core/ArticleGraph.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ArticleGraph.Tests/ArticleGraph.Tests.csproj" />
+  </Folder>
+</Solution>
